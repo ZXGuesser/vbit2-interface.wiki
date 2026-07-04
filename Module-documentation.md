@@ -65,6 +65,25 @@ Automatically retries command if server reports buffer is full.
   * **ValueError** – Invalid IAL argument.
   * [**VersionError**](#vbit2interface.interface.VersionError) – Server version is too old for this command.
 
+#### datacastFormatB(AN, AI, data, retries=None)
+
+Inject 490 byte Format B data broadcast bundle into buffer.
+
+Automatically retries command if server reports buffer is full.
+
+* **Parameters:**
+  * **data** – bytes or bytearray containing payload.
+  * **AN** – Databroadcast Application Number.
+  * **AI** – Databroadcast Application Identifier.
+  * **retries** – optionally override the number of attempts.
+* **Raises:**
+  * **ConnectionError** – No connection to server.
+  * [**ResourceBusyError**](#vbit2interface.interface.ResourceBusyError) – Data broadcast buffer is full.
+  * **RuntimeError** – Server returned an unexpected error or invalid channel.
+  * **TypeError** – Invalid data type.
+  * **ValueError** – Invalid AN or AI argument, or data bundle incorrect length.
+  * [**VersionError**](#vbit2interface.interface.VersionError) – Server version is too old for this command.
+
 #### datacastRaw(data, retries=None)
 
 Inject 40 bytes of pre-encoded data into data broadcast buffer.
