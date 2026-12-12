@@ -267,13 +267,14 @@ Interrogate API version of server.
   * **RuntimeError** – Server returned an unexpected error.
   * [**VersionError**](#vbit2interface.interface.VersionError) – The server reports a future major version.
 
-#### openPage(number, oneShot=False, retries=None, interval=None)
+#### openPage(number, oneShot=None, hold=None, flushSubpages=None, retries=None, interval=None)
 
 Open/create page in teletext service.
 
 * **Parameters:**
   * **number** – hexadecimal page number.
-  * **oneShot** – flag to set page to one shot transmission.
+  * **oneShot** – optional flag to set page to one shot transmission.
+  * **hold** – optional flag to set hold carousel cycling.
   * **retries** – optionally override the number of attempts.
   * **interval** – optionally override retry interval.
 * **Raises:**
@@ -281,6 +282,7 @@ Open/create page in teletext service.
   * [**ResourceBusyError**](#vbit2interface.interface.ResourceBusyError) – Page is currently locked.
   * **RuntimeError** – Server returned an unexpected error, or invalid channel.
   * **TypeError** – Invalid oneShot flag.
+  * **TypeError** – Invalid hold flag.
   * **ValueError** – Invalid page number.
   * [**VersionError**](#vbit2interface.interface.VersionError) – Server version is too old for this command.
 
@@ -402,18 +404,20 @@ Set state of Row Adaptive transmission mode flag.
   * **TypeError** – Invalid flag.
   * [**VersionError**](#vbit2interface.interface.VersionError) – Server version is too old for this command.
 
-#### setSubPage(subcode)
+#### setSubPage(subcode, cueFlag=None)
 
 Select/create sub-page in open page.
 
 * **Returns:**
   Number of sub pages in page.
 * **Parameters:**
-  **subcode** – hexadecimal sub-code number.
+  * **subcode** – hexadecimal sub-code number.
+  * **cueFlag** – optional flag to set this subpage next in carousel cycle.
 * **Raises:**
   * **ConnectionError** – No connection to server.
   * **RuntimeError** – Server returned an unexpected error, invalid channel, or no page open.
   * **ValueError** – Invalid subcode.
+  * **TypeError** – Invalid cueFlag.
   * [**VersionError**](#vbit2interface.interface.VersionError) – Server version is too old for this command.
 
 #### setSubPageOptions(erase=None, newsflash=None, subtitle=None, suppressHeader=None, update=None, interruptedSequence=None, inhibit=None, transmitPage=None, language=None, region=None, cycleTime=None, timedMode=None)
